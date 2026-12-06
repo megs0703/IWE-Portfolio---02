@@ -1,0 +1,79 @@
+syntax = "proto3";
+
+package chess.movegen.v1;
+
+// INCIPIT TUT-03
+
+// The move generator knows the rules of chess. Every request carries the
+// position as a FEN; the service keeps no state between calls.
+service MoveGenerator {
+  // All legal moves of the position, optionally only those of one piece.
+  rpc LegalMoves(LegalMovesRequest) returns (LegalMovesResponse);
+  // Whether a move is legal and, if it is, the position after it.
+  rpc ValidateMove(ValidateMoveRequest) returns (ValidateMoveResponse);
+  // The move the engine would play and the position after it.
+  rpc EngineMove(EngineMoveRequest) returns (EngineMoveResponse);
+}
+
+// The piece a pawn turns into when it reaches the last rank.
+enum PromotionPiece {
+  PROMOTION_PIECE_UNSPECIFIED = 0; // no promotion
+  PROMOTION_PIECE_KNIGHT = 1;
+  PROMOTION_PIECE_BISHOP = 2;
+  PROMOTION_PIECE_ROOK = 3;
+  PROMOTION_PIECE_QUEEN = 4;
+}
+
+// Whether the game goes on or how it has ended.
+enum GameStatus {
+  GAME_STATUS_UNSPECIFIED = 0;
+  GAME_STATUS_ONGOING = 1;
+  GAME_STATUS_CHECKMATE = 2;
+  GAME_STATUS_STALEMATE = 3;
+  GAME_STATUS_DRAW = 4;
+}
+
+// A move from one square to another, e.g. from "e2" to "e4".
+message Move {
+  string from = 1; // start square, "a1" to "h8"
+  string to = 2;   // target square, "a1" to "h8"
+  PromotionPiece promotion = 3;
+}
+
+// A position after a move.
+message Position {
+  string fen = 1;
+  bool in_check = 2; // whether the side to move is in check
+  GameStatus status = 3;
+}
+
+message LegalMovesRequest {
+  string fen = 1;
+  optional string from = 2; // if set, only the moves of the piece on this square
+}
+
+message LegalMovesResponse {
+  repeated Move moves = 1;
+}
+
+message ValidateMoveRequest {
+  string fen = 1;
+  Move move = 2;
+}
+
+message ValidateMoveResponse {
+  bool legal = 1;
+  Position position = 2; // only set if the move is legal
+}
+
+message EngineMoveRequest {
+  string fen = 1;
+  optional int32 depth = 2; // search depth from 1 to 3; the service uses 2 if unset
+}
+
+message EngineMoveResponse {
+  Move move = 1;
+  Position position = 2; // the position after the engine move
+}
+
+// FINIS TUT-03
