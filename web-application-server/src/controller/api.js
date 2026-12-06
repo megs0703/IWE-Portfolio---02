@@ -5,6 +5,7 @@
 // catch it here: app.js's onError turns it into a 400 with serializeFenError.
 import { Hono } from "hono";
 import Board from "../model/board.js";
+import moves from "./moves.js";
 import {
   serializeBoard,
   serializeError,
@@ -57,5 +58,5 @@ api.get("/board/pieces", (c) => {
   const pairs = board.pieces.filter(([, piece]) => color === undefined || piece.color === color);
   return Response.json(serializePieces(pairs));
 });
-
+api.route("/", moves);
 export default api;
