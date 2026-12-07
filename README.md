@@ -4,6 +4,8 @@
 
 If you use GitLab, link to the tag `submission-portfolio-01` in your repository: https://gitlab.hrz.tu-chemnitz.de/mepra-at-tu-chemnitz.de/iwe-portfolio-01/-/tree/submission-portfolio-01
 
+Portfolio 02 – link to the tag `submission-portfolio-02`: https://gitlab.hrz.tu-chemnitz.de/mepra-at-tu-chemnitz.de/iwe-portfolio-01/-/tree/submission-portfolio-02
+
 ## Requirements
 
 - [Bun](https://bun.com)
